@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import model_summary
 from .briefing import BriefingEngine
 from .config import get_settings
 from .logging_config import configure_logging
@@ -68,7 +69,17 @@ async def generate_daily_briefing(
     logger.info(
         "briefing_generated actor=%s organisation=%s", actor, request.organisation
     )
-    return await engine.generate(request)
+    briefing = await engine.generate(request)
+    if (
+        settings.llm_provider == "raeburnai-router"
+        and settings.router_url
+        and settings.router_key
+        and briefing.data_source != "none"
+    ):
+        await model_summary.apply(
+            briefing, settings.router_url, settings.router_key, settings.router_timeout
+        )
+    return briefing
 
 
 @app.post(
