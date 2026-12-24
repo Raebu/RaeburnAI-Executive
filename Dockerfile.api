@@ -19,6 +19,8 @@ RUN echo "OS patches as of $OS_PATCH_DATE" && apk upgrade --no-cache
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH=/opt/venv/bin:$PATH
+# Fail closed: without RAEBURNAI_SECRET_KEY the API refuses requests instead of allowing anyone.
+ENV RAEBURNAI_ENV=production
 WORKDIR /app
 RUN rm -rf /usr/local/lib/python3.11/site-packages/pip* \
         /usr/local/lib/python3.11/site-packages/setuptools* \
