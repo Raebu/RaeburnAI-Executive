@@ -13,7 +13,12 @@ from .models import (
     BriefingRequest,
     ExecutiveBriefing,
 )
-from .security import enforce_rate_limit, require_api_key, require_human_approval
+from .security import (
+    Principal,
+    enforce_rate_limit,
+    require_api_key,
+    require_human_approval,
+)
 
 configure_logging()
 logger = logging.getLogger(__name__)
@@ -57,8 +62,9 @@ def ready() -> dict[str, str]:
 )
 async def generate_daily_briefing(
     request: BriefingRequest,
-    actor: str = Depends(require_api_key),
+    actor: Principal = Depends(require_api_key),
 ) -> ExecutiveBriefing:
+    actor.check_organisation(request.organisation)
     logger.info(
         "briefing_generated actor=%s organisation=%s", actor, request.organisation
     )
@@ -72,7 +78,7 @@ async def generate_daily_briefing(
 )
 async def execute_action(
     request: ActionExecutionRequest,
-    actor: str = Depends(require_api_key),
+    actor: Principal = Depends(require_api_key),
 ) -> ActionExecutionResponse:
     audit_id = str(uuid4())
     logger.info(
