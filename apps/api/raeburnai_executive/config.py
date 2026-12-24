@@ -19,6 +19,17 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./raeburnai_executive.db"
     redis_url: str = "redis://localhost:6379/0"
     llm_provider: str = "mock"
+    router_url: str | None = None
+    router_key: str | None = None
+    router_timeout: float = 90
+    # Demonstration signals. Unset means: only in development and test.
+    sample_data: bool | None = None
+
+    @property
+    def use_sample_data(self) -> bool:
+        if self.sample_data is None:
+            return self.env in ("development", "test")
+        return self.sample_data
 
 
 @lru_cache

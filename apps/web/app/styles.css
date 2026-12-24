@@ -9,3 +9,8 @@ body { margin: 0; background: #07111f; color: white; font-family: Arial, sans-se
 .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 24px; }
 .card { border: 1px solid #1b3556; border-radius: 18px; padding: 18px; background: #0d1d33; }
 .card p { color: #9fb5cc; }
+
+.form { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.form input, .form textarea, .form button { font: inherit; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid #667; }
+.form button { cursor: pointer; font-weight: 600; }
+.form :focus-visible { outline: 3px solid #4c9aff; outline-offset: 2px; }

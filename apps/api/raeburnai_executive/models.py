@@ -48,7 +48,20 @@ class KpiSnapshot(BaseModel):
     status: Priority = Priority.low
 
 
+class BriefingData(BaseModel):
+    """The organisation's own signals, supplied by the caller or its integrations."""
+
+    important_emails: list[ExecutiveSignal] = Field(default_factory=list, max_length=50)
+    calendar: list[ExecutiveSignal] = Field(default_factory=list, max_length=50)
+    kpis: list[KpiSnapshot] = Field(default_factory=list, max_length=50)
+    risks: list[ExecutiveSignal] = Field(default_factory=list, max_length=50)
+    sales: list[ExecutiveSignal] = Field(default_factory=list, max_length=50)
+    competitors: list[ExecutiveSignal] = Field(default_factory=list, max_length=50)
+    news: list[ExecutiveSignal] = Field(default_factory=list, max_length=50)
+
+
 class BriefingRequest(BaseModel):
+    data: BriefingData | None = None
     organisation: str = Field(default="RaeburnAI", min_length=1, max_length=120)
     executive_name: str = Field(default="CEO", min_length=1, max_length=120)
     timezone: str = Field(default="Europe/London", min_length=1, max_length=80)
@@ -67,6 +80,8 @@ class ExecutiveBriefing(BaseModel):
     organisation: str
     executive_name: str
     executive_summary: str
+    data_source: str = "sample"  # supplied, sample or none
+    summary_source: str = "rules"  # rules or model
     important_emails: list[ExecutiveSignal]
     calendar: list[ExecutiveSignal]
     kpis: list[KpiSnapshot]
