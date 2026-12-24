@@ -1,4 +1,4 @@
-FROM python:3.11-alpine3.24@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e AS build
+FROM python:3.15-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1 AS build
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
@@ -12,7 +12,7 @@ RUN python -m venv /opt/venv \
         /opt/venv/lib/python3.11/site-packages/wheel* \
         /opt/venv/bin/pip*
 
-FROM python:3.11-alpine3.24@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e AS runtime
+FROM python:3.15-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1 AS runtime
 # Bump the date to rebuild this layer with current OS security fixes (a cached layer stays stale).
 ARG OS_PATCH_DATE=2026-12-24
 RUN echo "OS patches as of $OS_PATCH_DATE" && apk upgrade --no-cache
